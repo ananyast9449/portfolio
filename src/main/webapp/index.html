@@ -1,136 +1,394 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ananya ST - Portfolio</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ananya ST — Portfolio</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      line-height: 1.6;
-      background-color: #f4fdf4;
-      color: #222;
+    :root{
+      --bg:#f5f9ff;
+      --nav-bg:#062b8a;        /* deep indigo */
+      --primary:#0b5ed7;       /* vivid blue */
+      --primary-dark:#0a58ca;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#8fb4ff;
+      --section-accent:#e7f0ff;
+      --glass: rgba(255,255,255,0.06);
+      --nav-height:72px;
+      --radius:12px;
     }
-    header {
-      background: #2e7d32;
-      color: #fff;
-      padding: 20px 0;
-      text-align: center;
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:#0b2540;
+      -webkit-font-smoothing:antialiased;
+      scroll-behavior:smooth;
+      line-height:1.5;
     }
-    header img {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      border: 3px solid #fff;
-      margin-top: 10px;
+
+    /* NAV */
+    nav{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      height:var(--nav-height);
+      background: linear-gradient(90deg, rgba(6,43,138,0.98), rgba(10,41,115,0.98));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+      box-shadow:0 6px 20px rgba(8,29,80,0.18);
+      padding:0 16px;
     }
-    section {
-      padding: 40px;
-      max-width: 900px;
-      margin: auto;
+    nav .nav-container{
+      width:100%;
+      max-width:1100px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
     }
-    h2 {
-      color: #2e7d32;
-      border-bottom: 2px solid #c8e6c9;
-      padding-bottom: 5px;
+    .nav-btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,0.12);
+      background:transparent;
+      color:#fff;
+      padding:10px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:15px;
+      transition:all .18s ease;
+      backdrop-filter: blur(4px);
     }
-    ul {
-      list-style: none;
-      padding: 0;
+    .nav-btn:hover{ transform:translateY(-2px); box-shadow:0 8px 18px rgba(11,94,215,0.14) }
+    .nav-btn.active{
+      background:linear-gradient(180deg,var(--primary),var(--primary-dark));
+      border: none;
+      box-shadow:0 8px 28px rgba(11,94,215,0.25);
     }
-    ul li {
-      background: #e8f5e9;
-      margin: 8px 0;
-      padding: 10px;
-      border-radius: 8px;
+
+    /* Header */
+    header{
+      margin-top:var(--nav-height);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color:#fff;
+      padding:54px 20px 36px;
+      text-align:center;
+      border-bottom-left-radius:20px;
+      border-bottom-right-radius:20px;
     }
-    footer {
-      text-align: center;
-      background: #2e7d32;
-      color: #fff;
-      padding: 15px;
-      margin-top: 20px;
+    header .hero{
+      max-width:1000px;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      gap:28px;
+      flex-wrap:wrap;
+      justify-content:center;
     }
-    a {
-      color: #1b5e20;
-      text-decoration: none;
+    header .hero-info{
+      text-align:center;
     }
-    a:hover {
-      text-decoration: underline;
+    header h1{
+      margin:0 0 6px 0;
+      font-size:30px;
+      letter-spacing:0.2px;
     }
+    header p.lead{
+      margin:0;
+      opacity:0.95;
+      font-weight:500;
+    }
+    header img{
+      width:140px;
+      height:140px;
+      object-fit:cover;
+      border-radius:50%;
+      border:4px solid rgba(255,255,255,0.15);
+      box-shadow:0 10px 30px rgba(8,32,86,0.35);
+    }
+
+    /* CTA buttons under header */
+    .hero-ctas{
+      margin-top:16px;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .cta{
+      background:#fff;
+      color:var(--nav-bg);
+      padding:10px 14px;
+      border-radius:999px;
+      border:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 18px rgba(11,94,215,0.08);
+      transition:transform .15s ease;
+    }
+    .cta:hover{ transform:translateY(-3px) }
+
+    /* Sections layout */
+    main{ max-width:1100px; margin:28px auto; padding:0 18px 60px; }
+    section{
+      padding:28px;
+      background:linear-gradient(180deg, var(--card), #fbfdff);
+      border-radius:var(--radius);
+      margin-bottom:22px;
+      box-shadow:0 8px 24px rgba(22,44,96,0.06);
+      border-left:6px solid transparent;
+      scroll-margin-top:calc(var(--nav-height) + 20px);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    section:hover{ transform:translateY(-4px); box-shadow:0 18px 40px rgba(22,44,96,0.08) }
+    section h2{
+      margin:0 0 12px 0;
+      color:var(--primary-dark);
+      font-size:20px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    /* Accent for left border by section */
+    #about{ border-left-color:var(--primary) }
+    #skills{ border-left-color:#1b76d9 }
+    #projects{ border-left-color:#0a58ca }
+    #experience{ border-left-color:#0d6efd }
+    #certificates{ border-left-color:#2b6be6 }
+    #contact{ border-left-color:#1460d6 }
+
+    /* Lists & cards */
+    ul{ padding:0; margin:10px 0 0 0; list-style:none }
+    li.skill-item{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      padding:12px;
+      background:var(--section-accent);
+      border-radius:10px;
+      margin-bottom:10px;
+      color:#05305a;
+      font-weight:600;
+    }
+    li.project-item{
+      padding:12px;
+      background:linear-gradient(180deg,#f8fbff,#ffffff);
+      border-radius:10px;
+      margin-bottom:10px;
+      box-shadow:0 6px 18px rgba(9,30,82,0.03);
+    }
+
+    /* contact */
+    .contact-row{ display:flex; gap:14px; flex-wrap:wrap; align-items:center }
+    .pill{
+      background:var(--section-accent);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:600;
+      color:#05305a;
+      display:inline-block;
+    }
+    a.link{ color:var(--primary); text-decoration:none; font-weight:700 }
+    a.link:hover{ text-decoration:underline }
+
+    /* Footer */
+    footer{
+      text-align:center;
+      color:#fff;
+      background:linear-gradient(90deg,var(--nav-bg),var(--primary-dark));
+      padding:18px;
+      border-radius:10px;
+      max-width:1100px;
+      margin:22px auto 56px;
+    }
+
+    /* Responsive */
+    @media (max-width:720px){
+      .nav-btn{ padding:9px 10px; font-size:14px }
+      header{ padding:34px 16px 26px }
+      header img{ width:120px; height:120px }
+      section{ padding:18px }
+      header h1{ font-size:22px }
+    }
+
   </style>
 </head>
 <body>
 
+  <!-- NAV -->
+  <nav aria-label="Primary navigation">
+    <div class="nav-container">
+      <button class="nav-btn" data-target="#about">About</button>
+      <button class="nav-btn" data-target="#skills">Skills</button>
+      <button class="nav-btn" data-target="#projects">Projects</button>
+      <button class="nav-btn" data-target="#experience">Experience</button>
+      <button class="nav-btn" data-target="#certificates">Certificates</button>
+      <button class="nav-btn" data-target="#contact">Contact</button>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
   <header>
-    <h1>Ananya ST</h1>
-    <p>Aspiring Full Stack Developer | Java & React Enthusiast</p>
-   <img src="./WEB-INF/your_photo.jpeg" alt="Ananya ST">
+    <div class="hero">
+      <img src="./WEB-INF/your_photo.jpeg" alt="Ananya ST — photo" />
+      <div class="hero-info">
+        <h1>Ananya ST</h1>
+        <p class="lead">Aspiring Full Stack Developer · Java & DevOps Enthusiast</p>
+
+        <div class="hero-ctas">
+          <button class="cta" data-target="#projects">View Projects</button>
+          <button class="cta" data-target="#contact">Contact Me</button>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <section id="about">
-    <h2>About Me</h2>
-    <p>
-      Bachelor of Engineering in Information Science & Engineering at Atria Institute of Technology (CGPA: 9.0).
-      Skilled in Full Stack Development with expertise in Java, Spring Boot, ReactJS, and Cloud technologies.
-      Passionate about building innovative solutions, embedded systems, and web applications.
-    </p>
-  </section>
+  <main>
+    <!-- About -->
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <p>
+        Bachelor of Engineering in Information Science & Engineering at Atria Institute of Technology (CGPA: 9.0).
+        Skilled in Full Stack Development with expertise in Java, Spring Boot, ReactJS, and Cloud technologies.
+        Passionate about building innovative solutions, embedded systems, and web applications.
+      </p>
+    </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <ul>
-      <li>Programming: Java, Advanced Java, JavaScript, HTML, CSS, SQL</li>
-      <li>Frameworks: Spring Boot, ReactJS</li>
-      <li>Cloud: AWS (EC2, S3, RDS, Lambda, VPC, etc.)</li>
-      <li>DevOps: Git, GitHub, Docker, Maven</li>
-      <li>Tools: Eclipse, IntelliJ, VS Code, SQL Command Prompt</li>
-      <li>MS Office: Word, Excel, PowerPoint</li>
-    </ul>
-  </section>
+    <!-- Skills -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+      <ul>
+        <li class="skill-item"><span>Programming</span><span>Java · Advanced Java · JavaScript · HTML · CSS · SQL</span></li>
+        <li class="skill-item"><span>Frameworks</span><span>Spring Boot · ReactJS</span></li>
+        <li class="skill-item"><span>Cloud</span><span>AWS (EC2 · S3 · RDS · Lambda · VPC)</span></li>
+        <li class="skill-item"><span>DevOps</span><span>Git · GitHub · Docker · Maven</span></li>
+        <li class="skill-item"><span>Tools</span><span>Eclipse · IntelliJ · VS Code · SQL Prompt</span></li>
+        <li class="skill-item"><span>MS Office</span><span>Word · Excel · PowerPoint</span></li>
+      </ul>
+    </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <ul>
-      <li><b>Zero Code Studio:</b> Spring Boot-based app to dynamically generate CRUD applications with authentication and dashboards.</li>
-      <li><b>Multifunctional Vehicle Security System:</b> IoT solution using ESP32 with GPS, accident detection, alcohol detection, and Telegram alerts.</li>
-      <li><b>E-commerce Website (Robowaves):</b> Built with HTML, CSS, and JS featuring responsive design and shopping functionalities.</li>
-      <li><b>Product CRUD REST API:</b> Developed RESTful APIs using Spring Boot with proper HTTP methods.</li>
-    </ul>
-  </section>
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <div class="project-list">
+        <div class="project-item">
+          <strong>Zero Code Studio:</strong>
+          <p style="margin:6px 0 0 0">Spring Boot-based app to dynamically generate CRUD applications with authentication and dashboards.</p>
+        </div>
+        <div class="project-item">
+          <strong>Multifunctional Vehicle Security System:</strong>
+          <p style="margin:6px 0 0 0">IoT solution using ESP32 with GPS, accident detection, alcohol detection, and Telegram alerts.</p>
+        </div>
+        <div class="project-item">
+          <strong>E-commerce Website (Robowaves):</strong>
+          <p style="margin:6px 0 0 0">Built with HTML, CSS, and JS featuring responsive design and shopping functionalities.</p>
+        </div>
+        <div class="project-item">
+          <strong>Product CRUD REST API:</strong>
+          <p style="margin:6px 0 0 0">Developed RESTful APIs using Spring Boot with proper HTTP methods.</p>
+        </div>
+      </div>
+    </section>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <p><b>Intern | Jspiders Rajajinagar (Feb 2025)</b></p>
-    <ul>
-      <li>Worked on ReactJS, Spring Boot, and SQL for full-stack development.</li>
-      <li>Built and deployed responsive web applications with backend integration.</li>
-    </ul>
-  </section>
+    <!-- Experience -->
+    <section id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      <p><strong>Intern | Jspiders Rajajinagar (Feb 2025)</strong></p>
+      <ul>
+        <li class="project-item">Worked on ReactJS, Spring Boot, and SQL for full-stack development.</li>
+        <li class="project-item">Built and deployed responsive web applications with backend integration.</li>
+      </ul>
+    </section>
 
-  <section id="certificates">
-    <h2>Certificates</h2>
-    <ul>
-      <li>AI DevOps Engineering – Skill India – NSDC</li>
-      <li>Coursera: Advanced Java, Web Development (JavaScript, HTML, CSS)</li>
-      <li>NPTEL: Data Science for Engineers</li>
-      <li>AICSM: MS Office Skills</li>
-    </ul>
-  </section>
+    <!-- Certificates -->
+    <section id="certificates" aria-labelledby="certificates-heading">
+      <h2 id="certificates-heading">Certificates</h2>
+      <ul>
+        <li class="project-item">AI DevOps Engineering – Skill India – NSDC</li>
+        <li class="project-item">Coursera: Advanced Java, Web Development (JavaScript, HTML, CSS)</li>
+        <li class="project-item">NPTEL: Data Science for Engineers</li>
+        <li class="project-item">AICSM: MS Office Skills</li>
+      </ul>
+    </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:ananyast9449@gmail.com">ananyast9449@gmail.com</a></p>
-    <p>Phone: +91 6366908468</p>
-    <p>LinkedIn: <a href="https://www.linkedin.com/in/ananya-st" target="_blank">linkedin.com/in/ananya-st</a></p>
-    <p>Location: Bangalore, India</p>
-  </section>
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <div class="contact-row">
+        <div class="pill">Email: <a class="link" href="mailto:ananyast9449@gmail.com">ananyast9449@gmail.com</a></div>
+        <div class="pill">Phone: <span style="font-weight:800">+91 6366908468</span></div>
+        <div class="pill">LinkedIn: <a class="link" href="https://www.linkedin.com/in/ananya-st" target="_blank">linkedin.com/in/ananya-st</a></div>
+        <div class="pill">Location: Bangalore, India</div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <p>© 2025 Ananya ST | Portfolio</p>
+    © 2025 Ananya ST · 
   </footer>
+
+  <script>
+    // NAV BUTTON CLICK: smooth scroll to section
+    document.querySelectorAll('.nav-btn, .cta').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        const target = btn.getAttribute('data-target') || btn.dataset.target;
+        if(!target) return;
+        const el = document.querySelector(target);
+        if(!el) return;
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // Active state using IntersectionObserver
+    const sections = document.querySelectorAll('main section[id]');
+    const navButtons = document.querySelectorAll('.nav-btn');
+
+    const idToButton = {};
+    navButtons.forEach(b => {
+      const t = b.getAttribute('data-target');
+      if(t) idToButton[t.replace(/^#/, '')] = b;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const id = entry.target.id;
+        const btn = idToButton[id];
+        if(entry.isIntersecting && btn){
+          navButtons.forEach(b=>b.classList.remove('active'));
+          btn.classList.add('active');
+        }
+      });
+    }, {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.48 // section must be nearly half visible to become active
+    });
+
+    sections.forEach(s => observer.observe(s));
+
+    // On load: highlight the first visible section/button
+    window.addEventListener('load', () => {
+      sections.forEach(s=>{
+        const rect = s.getBoundingClientRect();
+        if(rect.top <= window.innerHeight * 0.5 && rect.bottom >= window.innerHeight * 0.2){
+          const btn = idToButton[s.id];
+          if(btn){ navButtons.forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>
